@@ -53,10 +53,13 @@ class ItemValidationTest(FunctionalTest):
         self.wait_for_row_in_list_table("1: Buy wellies")
 
         # She accidentally tries to enter a duplicate item
-        self.get_item_input_box().send_keys("Byu willies")
+        self.get_item_input_box().send_keys("Buy wellies")
         self.get_item_input_box().send_keys(Keys.ENTER)
 
         # She sees a helpful error message
+        print("CURRENT URL:", self.browser.current_url)
+        print("PAGE TITLE:", self.browser.title)
+
         self.wait_for(
             lambda: self.assertEqual(
                 self.browser.find_element(By.CSS_SELECTOR, ".invalid-feedback").text,

@@ -37,7 +37,7 @@ class FunctionalTest(StaticLiveServerTestCase):
         while True:
             try:
                 return fn()
-            except AttributeError, WebDriverException, AssertionError:
+            except AssertionError, WebDriverException, AttributeError:
                 if time.time() - start_time > MAX_WAIT:
                     raise
                 time.sleep(0.5)
