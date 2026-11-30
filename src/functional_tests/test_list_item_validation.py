@@ -57,9 +57,6 @@ class ItemValidationTest(FunctionalTest):
         self.get_item_input_box().send_keys(Keys.ENTER)
 
         # She sees a helpful error message
-        print("CURRENT URL:", self.browser.current_url)
-        print("PAGE TITLE:", self.browser.title)
-
         self.wait_for(
             lambda: self.assertEqual(
                 self.browser.find_element(By.CSS_SELECTOR, ".invalid-feedback").text,
