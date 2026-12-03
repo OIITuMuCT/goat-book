@@ -43,9 +43,13 @@
 4. **Запуск модульных тестов Django:**
    ```bash
    python manage.py test
+   python manage.py test lists
+ 
+   TEST_SERVER=localhost:8888 python src/manage.py test lists 
    ```
 
 5. **Запуск функциональных тестов (требуется установленный браузер и драйвер, например, Geckodriver/Firefox):**
    ```bash
-   python functional_tests/tests.py
+   python manage.py test functional_tests
+   TEST_SERVER=localhost:8888 python src/manage.py test functional_tests 
    ```
