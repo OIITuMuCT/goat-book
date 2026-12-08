@@ -23,15 +23,20 @@ class SendLoginEmailViewTest(TestCase):
         self.assertEqual(from_email, "noreply@superlists")
         self.assertEqual(to_list, ["edith@example.com"])
 
-    def test_adds_success_message(self):
+    @mock.patch("accounts.views.messages")
+    def test_adds_success_message_with_messages(self, mock_messages):
         response = self.client.post(
-            "/accounts/send_login_email",
-            data={"email": "edith@example.com"},
-            follow=True,
+            "/accounts/send_login_email", data={"email": "edith@example.com"}
         )
-        message = list(response.context["messages"])[0]
+
+        expected = "Check your email, we've sent you a link you can use to log in."
         self.assertEqual(
-            message.message,
-            "Check your email, we've sent you a link you can use to log in.",
+            mock_messages.success.call_args,
+            mock.call(response.wsgi_request, expected),
         )
-        self.assertEqual(message.tags, "success")
+
+
+class LoginViewTest(TestCase):
+    def test_redirects_to_home_page(self):
+        response = self.client.get("/accounts/login?token=abcd123")
+        self.assertRedirects(response, "/")
