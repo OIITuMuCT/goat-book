@@ -20,8 +20,9 @@ class HomePageTest(TestCase):
     def test_renders_input_form(self):
         response = self.client.get("/")
         parsed = lxml.html.fromstring(response.content)
-        [form] = parsed.cssselect("form[method=POST]")
-        self.assertEqual(form.get("action"), "/lists/new")
+        forms = parsed.cssselect("form[method=POST]")
+        self.assertIn("/lists/new", [form.get("action") for form in forms])
+        [form] = [form for form in forms if form.get("action") == "/lists/new"]
         inputs = form.cssselect("input")
         self.assertIn("text", [input.get("name") for input in inputs])
 
@@ -68,11 +69,13 @@ class ListViewTest(TestCase):
         self.assertTemplateUsed(response, "list.html")
 
     def test_renders_input_form(self):
-        my_list = List.objects.create()
-        response = self.client.get(f"/lists/{my_list.id}/")
+        mylist = List.objects.create()
+        url = f"/lists/{mylist.id}/"
+        response = self.client.get(url)
         parsed = lxml.html.fromstring(response.content)
-        [form] = parsed.cssselect("form[method=POST]")
-        self.assertEqual(form.get("action"), f"/lists/{my_list.id}/")
+        forms = parsed.csselect("form[method=POST]")
+        self.assertIn(url, [form.get("action") for form in forms])
+        [form] = [form for form in forms if form.get("action") == url]
         inputs = form.cssselect("input")
         self.assertIn("text", [input.get("name") for input in inputs])
 
