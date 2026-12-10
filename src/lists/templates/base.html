@@ -14,7 +14,7 @@
           <a href="/" class="navbar-brand">Superlists</a>
           {% if user.email %}
           <span class="navbar-text">Logged in as {{ user.email }}</span>
-          <form action="TODO" method="post">
+          <form action="{% url 'logout' %}" method="post">
             {% csrf_token %}
             <button
               id="id_logout"
