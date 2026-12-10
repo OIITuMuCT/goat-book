@@ -73,7 +73,7 @@ class ListViewTest(TestCase):
         url = f"/lists/{mylist.id}/"
         response = self.client.get(url)
         parsed = lxml.html.fromstring(response.content)
-        forms = parsed.csselect("form[method=POST]")
+        forms = parsed.cssselect("form[method=POST]")
         self.assertIn(url, [form.get("action") for form in forms])
         [form] = [form for form in forms if form.get("action") == url]
         inputs = form.cssselect("input")
