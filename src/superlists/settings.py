@@ -51,6 +51,7 @@ INSTALLED_APPS = [
     # local project apps
     "accounts",
     "lists",
+    "functional_tests",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
