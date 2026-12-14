@@ -27,6 +27,9 @@ class LoginTest(FunctionalTest):
                 self.browser.find_element(By.CSS_SELECTOR, "body").text,
             )
         )
+        if self.test_server:
+            # Testing real email sending from the server is not worth it.
+            return
 
         # She checks her email and finds a message
         email = mail.outbox.pop()
