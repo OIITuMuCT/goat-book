@@ -68,7 +68,7 @@ class MyListsTest(FunctionalTest):
         self.browser.find_element(By.CSS_SELECTOR, "#id_logout").click()
         self.wait_for(
             lambda: self.assertEqual(
-                self.browser.find_element(By.LINK_TEXT, "My lists"),
+                self.browser.find_elements(By.LINK_TEXT, "My lists"),
                 [],
             )
         )

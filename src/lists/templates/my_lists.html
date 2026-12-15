@@ -5,8 +5,8 @@
 {% block content %}
 <h2>{{ owner.email }}'s lists</h2>
 <ul>
-    {% for lists in owner.lists.all %}
-        <li><a herf="{{ list.get_absolute_url }}" >{{ list.name }}</a></li>
+    {% for list in owner.lists.all %}
+        <li><a href="{{ list.get_absolute_url }}">{{ list.name }}</a></li>
     {% endfor %}
 </ul>
 {% endblock %}
