@@ -53,3 +53,19 @@
    python manage.py test functional_tests
    TEST_SERVER=localhost:8888 python src/manage.py test functional_tests 
    ```
+6. **Команды для работы с Docker**:
+    ```bash
+    # Создать Docker-контейнер
+    docker build -t superlists .
+   
+    # Миграции внутри контейнера
+    docker exec $(docker ps --filter=ancestor=superlists -q) python manage.py migrate
+   
+    # Запустить Docker-контейнер. Флаг --rm удаляет контейнер после остановки.
+    # После каждой остановки необходимо запустить миграции внутри контейнера
+    docker run --rm -p 8888:8888 --mount type=bind,source="$PWD/src/db.sqlite3",target=/src/db.sqlite3 \
+    -e DJANGO_SECRET_KEY=sekrit \
+    -e DJANGO_ALLOWED_HOST=localhost \
+    -e DJANGO_DB_PATH=/home/nonroot/db.sqlite3 \
+    -it superlists
+    ```
