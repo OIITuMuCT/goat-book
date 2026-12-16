@@ -27,7 +27,14 @@ def wait(fn):
 
 class FunctionalTest(StaticLiveServerTestCase):
     def setUp(self):
-        self.browser = webdriver.Firefox()
+        if os.environ.get("CI"):
+            options = webdriver.ChromeOptions()
+            options.add_argument("--headless=new")
+            options.add_argument("--no-sandbox")
+            options.add_argument("--diable-dev-shm-usage")
+            self.browser = webdriver.Chrome(options=options)
+        else:
+            self.browser = webdriver.Firefox()
         self.browser.set_window_size(1366, 768)
         self.test_server = os.environ.get("TEST_SERVER")
         if self.test_server:
