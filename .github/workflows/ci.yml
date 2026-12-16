@@ -35,3 +35,11 @@ jobs:
 
       - name: Run All Tests (including Functional)
         run: cd src && python manage.py test
+
+      - name: Upload Screendumps on Failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screendumps
+          path: src/functional_tests/screendumps/
+          if-no-files-found: ignore
