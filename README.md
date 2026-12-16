@@ -69,3 +69,20 @@
     -e DJANGO_DB_PATH=/home/nonroot/db.sqlite3 \
     -it superlists
     ```
+   > Запуск Dockerfile.ci
+   ```bash
+   docker build -f infra/Dockerfile.ci -t debug-ci --platform=linux/amd64 . && \
+   docker run --platform=linux/amd64 -it debug-ci firefox
+   # >>> Error: no DISPLAY environment variable specified
+   
+   # Enabling Headless Mode for Firefox
+   docker build -f infra/Dockerfile.ci -t debug-ci --platform=linux/amd64 . && \ 
+   docker run -e MOZ_HEADLESS=1 --platform=linux/amd64 -it debug-ci
+   
+  
+   # >>> 1797433514143   geckodriver::browser    DEBUG   Set MINIDUMP_SAVE_PATH to store crash minidumps.
+    # 1797433514149   webdriver::server       DEBUG   <- 200 OK {"value":null}
+    # 1797433514160   webdriver::server       INFO    Shutting down
+    # 1797433514160   webdriver::server       DEBUG   Quit signal received, tearing down session
+    # 1797433514160   webdriver::server       DEBUG   Teardown session
+   ```
