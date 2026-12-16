@@ -1,8 +1,8 @@
 # 🧪 Superlists — Практика TDD на Python (по Гарри Персивалю, 3-е издание)
 [![TDD Python CI](https://github.com/OIITuMuCT/goat-book/actions/workflows/ci.yml/badge.svg)](https://github.com/OIITuMuCT/goat-book/actions/workflows/ci.yml)
 
-[![en](https://shields.io)](README.md)
-[![ru](https://shields.io)](docs/README.ru.md)
+[![en](https://shields.io)](../README.md)
+[![ru](https://shields.io)](README.ru.md)
 
 Учебный проект, созданный в процессе изучения методологии **TDD (Test-Driven Development)** по книге Гарри Персиваля **«Test-Driven Development with Python: Obey the Testing Goat!» (3rd Edition)**.
 
