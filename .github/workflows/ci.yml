@@ -1,0 +1,46 @@
+name: TDD Python CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test:
+    # В GitHub по умолчанию уже используется свежая Ubuntu (аналог вашего runner)
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Скачиваем код репозитория
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. Устанавливаем Python и автоматически настраиваем кэширование pip
+      # (заменяет блоки variables, cache и настройку virtualenv из GitLab)
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: 'pip'
+
+      # 3. Устанавливаем зависимости и проверяем версии (аналог before_script + начало script)
+      - name: Install dependencies
+        run: |
+          python --version ; pip --version
+          pip install -r requirements.txt
+
+      # 4. Запускаем быстрые юнит-тесты (если упадут — дальше не пойдет)
+      - name: Run Unit Tests
+        run: python src/manage.py test lists accounts
+
+      # 5. Ставим Selenium + браузер с виртуальным экраном для функциональных тестов
+      - name: Install Selenium and Headless Browser
+        run: |
+          pip install selenium
+          sudo apt-get update
+          sudo apt-get install -y firefox-geckodriver xvfb
+
+      # 6. Запускаем все тесты, включая функциональные (аналог последней строки в книге)
+      - name: Run All Tests (including Functional)
+        run: cd src && xvfb-run --auto-servernum python manage.py test
