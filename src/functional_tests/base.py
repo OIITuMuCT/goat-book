@@ -67,10 +67,10 @@ class FunctionalTest(StaticLiveServerTestCase):
         print("dumping page HTML to", path)
         path.write_text(self.browser.page_source)
 
-    def _get_filename(self):
+    def _get_filename(self, extension):
         timestamp = datetime.now().isoformat().replace(":", ".")[:19]
         return (
-            f"{self.__class__.__name__}.{self._testMethodName}-{timestamp}.{extensions}"
+            f"{self.__class__.__name__}.{self._testMethodName}-{timestamp}.{extension}"
         )
 
     @wait

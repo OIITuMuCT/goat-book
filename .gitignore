@@ -58,6 +58,7 @@ coverage.xml
 .pytest_cache/
 test.db
 
+
 # MyPy
 .mypy_cache/
 .dmypy.json
