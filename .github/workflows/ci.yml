@@ -9,6 +9,8 @@ on:
 jobs:
   test:
     runs-on: ubuntu-24.04
+    env:
+      MOZ_HEADLESS: "1"
 
     steps:
       - name: Checkout repository
