@@ -46,7 +46,10 @@ class FunctionalTest(StaticLiveServerTestCase):
                 SCREEN_DUMP_LOCATION.mkdir(parents=True)
             self.take_screenshot()
             self.dump_html()
-        self.browser.quit()
+        try:
+            self.browser.quit()
+        except Exception:
+            pass
         super().tearDown()
 
     def create_pre_authentication_session(self, email):

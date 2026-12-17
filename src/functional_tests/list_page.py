@@ -9,7 +9,7 @@ class ListPage:
         self.test = test
 
     def get_table_rows(self):
-        return self.test.browser.find_elements(By.CSS_SELECTOR, "id_list_table tr")
+        return self.test.browser.find_elements(By.CSS_SELECTOR, "#id_list_table tr")
 
     @wait
     def wait_for_row_in_list_table(self, item_text, item_number):
@@ -23,14 +23,14 @@ class ListPage:
     def add_list_item(self, item_text):
         new_item_no = len(self.get_table_rows()) + 1
         self.get_item_input_box().send_keys(item_text)
-        self.get_table_rows().send_keys(Keys.ENTER)
+        self.get_item_input_box().send_keys(Keys.ENTER)
         self.wait_for_row_in_list_table(item_text, new_item_no)
         return self
 
     def get_share_box(self):
         return self.test.browser.find_element(
             By.CSS_SELECTOR,
-            'input=[name="sharee"]',
+            'input[name="sharee"]',
         )
 
     def get_shared_with_list(self):
@@ -47,3 +47,6 @@ class ListPage:
                 email, [item.text for item in self.get_shared_with_list()]
             )
         )
+
+    def get_list_owner(self):
+        return self.test.browser.find_element(By.ID, "id_list_owner").text
