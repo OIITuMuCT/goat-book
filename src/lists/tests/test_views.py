@@ -7,8 +7,6 @@ from ..forms import DUPLICATE_ITEM_ERROR, EMPTY_ITEM_ERROR
 from ..models import Item, List
 from accounts.models import User
 
-# Create your tests here.
-
 
 class HomePageTest(TestCase):
     """Test Home Page"""
@@ -177,3 +175,22 @@ class MyListTest(TestCase):
         self.client.post("/lists/new", data={"text": "new item"})
         new_list = List.objects.get()
         self.assertEqual(new_list.owner, user)
+
+
+class ShareListTest(TestCase):
+    def test_post_redirects_to_lists_page(self):
+        User.objects.create(email="a.friend@example.com")
+        list_ = List.objects.create()
+        response = self.client.post(
+            f"/lists/{list_.id}/share",
+            data={"sharee": "a.friend@example.com"},
+        )
+        self.assertRedirects(response, f"/lists/{list_.id}/")
+
+    def test_sharing_a_list_via_post(self):
+        sharee = User.objects.create(email="share.with@me.com")
+        list_ = List.objects.create()
+        self.client.post(
+            f"/lists/{list_.id}/share", data={"sharee": "share.with@me.com"}
+        )
+        self.assertIn(sharee, list_.shared_with.all())

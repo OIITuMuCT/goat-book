@@ -44,14 +44,13 @@ class SharingTest(FunctionalTest):
 
         # Onesiphorus now goes to the lists page with his browser
         self.browser = oni_browser
-        MyListPage(self).go_to_my_lists_page("oneshiphorus@example.com")
-
+        MyListPage(self).go_to_my_lists_page("onesiphorus@example.com")
         # He sees Edith's list in there!
         self.browser.find_element(By.LINK_TEXT, "Get help").click()
 
         # On the list page, Onesiphorus can see says that it's Edith's list
         self.wait_for(
-            lambda: self.assertEqual(list_page.get_list_owner(), "edith@examle.com")
+            lambda: self.assertEqual(list_page.get_list_owner(), "edith@example.com")
         )
 
         # He adds an item to the list
