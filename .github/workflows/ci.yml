@@ -43,3 +43,22 @@ jobs:
           name: screendumps
           path: src/functional_tests/screendumps/
           if-no-files-found: ignore
+
+  test-js:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: 'src/lists/static/package-lock.json'
+
+      - name: Install JS dependencies and run Jasmine tests
+        working-directory: ./src/lists/static
+        run: |
+          npm ci
+          npx jasmine-browser-runner runSpecs --config=tests/jasmine-browser-runner.config.mjs
