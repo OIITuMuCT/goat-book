@@ -219,3 +219,4 @@ static/
 src/db.sqlite3
 container.db.sqlite3
 src/functional_tests/screendumps
+node_modules/

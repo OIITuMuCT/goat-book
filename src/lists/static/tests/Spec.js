@@ -50,6 +50,7 @@ describe("Superlists JavaScript", () => {
 
     expect(errorMsg.checkVisibility()).toBe(false);
   });
+
   it("should not hide error message before event is fired", () => {
     initialize(inputSelector);
     expect(errorMsg.checkVisibility()).toBe(true);
