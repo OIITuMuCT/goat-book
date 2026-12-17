@@ -84,6 +84,8 @@ TEST_SERVER=localhost:8888 python src/manage.py test functional_tests
 ```bash
 npm install
 npm test
+
+npx jasmine-browser-runner runSpecs --config=tests/jasmine-browser-runner.config.mjs
 ```
 
 ### 4. Working with Docker

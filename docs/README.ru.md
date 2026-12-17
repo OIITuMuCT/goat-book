@@ -84,6 +84,8 @@ goat-book/
 ```bash
 npm install
 npm test
+
+npx jasmine-browser-runner runSpecs --config=tests/jasmine-browser-runner.config.mjs
 ```
 
 
