@@ -1,16 +1,16 @@
 import os
 import time
+from django.conf import settings
 from datetime import datetime
 from pathlib import Path
 
 from django.contrib.staticfiles.testing import StaticLiveServerTestCase
-from markdown.extensions.extra import extensions
 from selenium import webdriver
-from selenium.webdriver.firefox.options import Options
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 from selenium.common.exceptions import WebDriverException
-from .container_commands import reset_database
+from .container_commands import create_session_on_server, reset_database
+from .management.commands.create_session import create_pre_authenticated_session
 
 MAX_WAIT = 5
 
@@ -33,10 +33,6 @@ def wait(fn):
 
 class FunctionalTest(StaticLiveServerTestCase):
     def setUp(self):
-        # options = Options()
-        # if os.environ.get("HEADLESS") or os.environ.get("CI"):
-        #     options.add_argument("--headless")
-        # self.browser = webdriver.Firefox(options=options)
         self.browser = webdriver.Firefox()
         self.browser.set_window_size(1366, 768)
         self.test_server = os.environ.get("TEST_SERVER")
@@ -52,6 +48,18 @@ class FunctionalTest(StaticLiveServerTestCase):
             self.dump_html()
         self.browser.quit()
         super().tearDown()
+
+    def create_pre_authentication_session(self, email):
+        if self.test_server:
+            session_key = create_session_on_server(self.test_server, email)
+        else:
+            session_key = create_pre_authenticated_session(email)
+        ## to set a cookie we need to firs visit the domain.
+        ## 404 pages load the quickest!
+        self.browser.get(self.live_server_url + "/404_no_such_url/")
+        self.browser.add_cookie(
+            dict(name=settings.SESSION_COOKIE_NAME, value=session_key, path="/")
+        )
 
     def _test_has_failed(self):
         # slightly obscure but couldn't find a better way!
