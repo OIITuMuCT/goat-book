@@ -1,6 +1,7 @@
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 
+from .list_page import ListPage
 from .base import FunctionalTest
 
 
@@ -27,7 +28,7 @@ class SharingTest(FunctionalTest):
         # Edith goes to the home page and starts a list
         self.browser = edith_browser
         self.browser.get(self.live_server_url)
-        self.add_list_item("Get help")
+        list_page = ListPage(self).add_list_item("Get help")
 
         # She notices a "Share this list" option
         share_box = self.browser.find_element(By.CSS_SELECTOR, 'input[name="sharee"]')
@@ -35,3 +36,7 @@ class SharingTest(FunctionalTest):
             share_box.get_attribute("placeholder"),
             "your-friend@example.com",
         )
+
+        # She shares her list.
+        # The page updates to say that it's shared with Onesiphorus:
+        list_page.share_list_with("onesiphorus@example.com")
