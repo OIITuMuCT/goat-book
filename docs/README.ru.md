@@ -1,8 +1,19 @@
 # 🧪 Superlists — Практика TDD на Python (по Гарри Персивалю, 3-е издание)
 [![TDD Python CI](https://github.com/OIITuMuCT/goat-book/actions/workflows/ci.yml/badge.svg)](https://github.com/OIITuMuCT/goat-book/actions/workflows/ci.yml)
 
-[![en](https://shields.io)](../README.md)
-[![ru](https://shields.io)](README.ru.md)
+![Python](https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white)
+![Django](https://img.shields.io/badge/Django-5.2_LTS-092E20?logo=django&logoColor=white)
+![Selenium](https://img.shields.io/badge/Selenium-4.52.0-43B02A?logo=selenium&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
+![Ansible](https://img.shields.io/badge/Ansible-1A1918?logo=ansible&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-181717?logo=github&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?logo=githubactions&logoColor=white)
+![uv](https://img.shields.io/badge/uv-0.13.14-DE5FE9?logo=astral&logoColor=white)
+
+
+[English](../README.md)
+[Русский](README.ru.md)
 
 Учебный проект, созданный в процессе изучения методологии **TDD (Test-Driven Development)** по книге Гарри Персиваля **«Test-Driven Development with Python: Obey the Testing Goat!» (3rd Edition)**.
 

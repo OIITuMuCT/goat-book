@@ -13,7 +13,7 @@
 
 
 ## 🛠 Технологический стек
-* **Язык программирования:** Python 3.14.x
+* **Язык программирования:** ![Django](https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white) Python 3.14.x
 * **Веб-фреймворк:** Django
 * **Тестирование (Браузерное/E2E):** Selenium WebDriver
 * **Тестирование (Модульное):** Python unittest / pytest
