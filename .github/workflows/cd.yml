@@ -1,0 +1,57 @@
+name: TDD CD
+
+on:
+  # Автозапуск только после успешного прохождения CI в основной ветке
+  workflow_run:
+    workflows: ["TDD Python CI"]
+    types: [completed]
+    branches: [main, master]
+
+  # Возможность запустить деплой или откат вручную из вкладки Actions
+  workflow_dispatch:
+    inputs:
+      deploy_target:
+        description: 'Окружение для деплоя'
+        required: true
+        default: 'production'
+        type: choice
+        options:
+          - production
+          - staging
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    # Защита: деплой пойдёт только если CI завершился со статусом success (или при ручном запуске)
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      github.event.workflow_run.conclusion == 'success'
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+        with:
+          # Берём именно тот коммит, который прошёл тесты в CI
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - name: Build and push Docker image
+        run: |
+          echo "${{ secrets.REGISTRY_PASSWORD }}" | docker login ${{ secrets.REGISTRY_URL }} -u "${{ secrets.REGISTRY_USER }}" --password-stdin
+          IMAGE_TAG=${{ github.event.workflow_run.head_sha || github.sha }}
+          docker build -t ${{ secrets.REGISTRY_URL }}/todo-app:$IMAGE_TAG -t ${{ secrets.REGISTRY_URL }}/todo-app:latest .
+          docker push ${{ secrets.REGISTRY_URL }}/todo-app:$IMAGE_TAG
+          docker push ${{ secrets.REGISTRY_URL }}/todo-app:latest
+
+      - name: Deploy to VPS via SSH
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          script: |
+            cd /opt/todo-app
+            docker compose pull
+            docker compose up -d --remove-orphans
+            docker compose exec -T web python src/manage.py migrate --noinput
+            docker compose exec -T web python src/manage.py collectstatic --noinput
+            docker image prune -f
